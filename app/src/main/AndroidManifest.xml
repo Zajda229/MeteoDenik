@@ -25,6 +25,9 @@
         </activity>
         <activity
             android:name=".DetailMestaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".DetailMestaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
