@@ -11,4 +11,10 @@
     <string name="teplota_chybi">Teplota není k dispozici</string>
     <string name="poslat_zpravu">Zapsat záznam</string>
     <string name="teplota_neznama">Teplota není k dispozici</string>
+    <string name="poloha_zjistit">Zjistit polohu</string>
+    <string name="poloha_pokracovat">Pokračovat</string>">
+    <string name="poloha_povolena">Poloha povolena</string>
+    <string name="poloha_bez_opravneni">Poloha povoleno</string>
+    <string name="poloha_vysvetleni">Povol to nebo...</string>
+    <string name="otevrit_nastaveni">Otevřít nastavení</string>
 </resources>

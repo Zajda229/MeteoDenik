@@ -65,6 +65,8 @@ fun SeznamMestObrazovka() {
                         style = MaterialTheme.typography.titleLarge
                     )
 
+                    PolohaKarta(onPolohaPovolena = {})
+
                     Text(
                         text = stringResource(
                             R.string.teplota_format,
