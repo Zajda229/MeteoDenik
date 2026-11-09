@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Weather Diary</string>
+  <string name="uvodni_text">Weather Diary - Tomáš</string>
+  <string name="text_po_kliknuti">Today it is 355 K</string>
+  <string name="akce_zmen_text">Record today’s weather</string>
+  <string name="otevri_detail">Open city details</string>
+  <string name="mesto_nezname">Unknown city</string>
+  <string name="sdilet_zaznam">Share record</string>
+  <string name="sdileny_text">%1$s: %2$.1f °C — recorded in Weather Diary</string>
+  <string name="teplota_format">%1$.1f °C</string>
+  <string name="teplota_chybi">Temperature is unavailable</string>
+  <string name="poslat_zpravu">Add record</string>
+  <string name="teplota_neznama">Temperature is unavailable</string>
+  <string name="poloha_zjistit">Find my location</string>
+  <string name="poloha_pokracovat">Continue</string>
+  <string name="poloha_povolena">Location permission granted</string>
+  <string name="poloha_bez_opravneni">Location permission is permanently denied. The city list and details still work without location. You can allow access in Settings.</string>
+  <string name="poloha_vysvetleni">Weather Diary reads the approximate coordinates of your surroundings so you can see where you are recording the weather. Your exact address is not needed.</string>
+  <string name="otevrit_nastaveni">Open settings</string>
+  <string name="poloha_odmitnuta">Location permission was denied. You can request access again.</string>
+  <string name="poloha_nedostupna">Location permission granted, but coordinates are not available yet. Turn on device location and try again.</string>
+  <string name="poloha_souradnice">Latitude: %1$.5f\nLongitude: %2$.5f</string>
+  <string name="poloha_obnovit">Refresh location</string>
+  <string name="detail_souhrn">%1$s currently has %2$.1f °C</string>
+  <plurals name="pocet_zaznamu">
+    <item quantity="one">My cities — %1$d record</item>
+    <item quantity="other">My cities — %1$d records</item>
+  </plurals>
+</resources>

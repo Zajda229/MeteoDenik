@@ -15,6 +15,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.unit.dp
 import cz.utb.meteodenik.DetailMestaActivity
 import cz.utb.meteodenik.R
@@ -28,13 +31,16 @@ fun SeznamMestObrazovka() {
         Column(
             modifier = Modifier
                 .padding(padding)
-                .padding(16.dp),
+                .padding(16.dp)
+                .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                text = stringResource(R.string.app_name),
+                text = pluralStringResource(R.plurals.pocet_zaznamu, UKAZKOVA_MESTA.size, UKAZKOVA_MESTA.size),
                 style = MaterialTheme.typography.headlineMedium
             )
+
+            PolohaKarta(onPolohaPovolena = {})
 
             UKAZKOVA_MESTA.forEach { mesto ->
                 Column(
@@ -64,8 +70,6 @@ fun SeznamMestObrazovka() {
                         text = mesto.nazev,
                         style = MaterialTheme.typography.titleLarge
                     )
-
-                    PolohaKarta(onPolohaPovolena = {})
 
                     Text(
                         text = stringResource(

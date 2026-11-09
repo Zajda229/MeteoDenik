@@ -1,20 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MeteoDenik</string>
-    <string name="uvodni_text">MeteoDeník - Tomáš</string>
-    <string name="text_po_kliknuti">Dnes je 355K</string>
-    <string name="akce_zmen_text">Zapsat dnešní počasí</string>
-    <string name="otevri_detail">Otevřít detail města</string>
-    <string name="mesto_nezname">Neznámé město</string>
-    <string name="sdilet_zaznam">Sdílet záznam</string>
-    <string name="sdileny_text">%1$s: %2$.1f °C — zapsáno v MeteoDeníku</string>
-    <string name="teplota_format">%1$.1f °C</string>
-    <string name="teplota_chybi">Teplota není k dispozici</string>
-    <string name="poslat_zpravu">Zapsat záznam</string>
-    <string name="teplota_neznama">Teplota není k dispozici</string>
-    <string name="poloha_zjistit">Zjistit polohu</string>
-    <string name="poloha_pokracovat">Pokračovat</string>">
-    <string name="poloha_povolena">Poloha povolena</string>
-    <string name="poloha_bez_opravneni">Poloha povoleno</string>
-    <string name="poloha_vysvetleni">Povol to nebo...</string>
-    <string name="otevrit_nastaveni">Otevřít nastavení</string>
+  <string name="app_name">MeteoDenik</string>
+  <string name="uvodni_text">MeteoDeník - Tomáš</string>
+  <string name="text_po_kliknuti">Dnes je 355K</string>
+  <string name="akce_zmen_text">Zapsat dnešní počasí</string>
+  <string name="otevri_detail">Otevřít detail města</string>
+  <string name="mesto_nezname">Neznámé město</string>
+  <string name="sdilet_zaznam">Sdílet záznam</string>
+  <string name="sdileny_text">%1$s: %2$.1f °C — zapsáno v MeteoDeníku</string>
+  <string name="teplota_format">%1$.1f °C</string>
+  <string name="teplota_chybi">Teplota není k dispozici</string>
+  <string name="poslat_zpravu">Zapsat záznam</string>
+  <string name="teplota_neznama">Teplota není k dispozici</string>
+  <string name="poloha_zjistit">Zjistit moji polohu</string>
+  <string name="poloha_pokracovat">Pokračovat</string>
+  <string name="poloha_povolena">Poloha povolena</string>
+  <string name="poloha_bez_opravneni">Poloha je trvale zamítnuta. Seznam měst i detaily fungují dál bez polohy. Přístup můžete povolit v Nastavení.</string>
+  <string name="poloha_vysvetleni">MeteoDeník načte přibližné souřadnice vašeho okolí, abyste mohli zjistit, kde právě zapisujete počasí. Přesnou adresu nepotřebuje.</string>
+  <string name="otevrit_nastaveni">Otevřít nastavení</string>
+  <string name="poloha_odmitnuta">Poloha byla zamítnuta. O přístup můžete požádat znovu.</string>
+  <string name="poloha_nedostupna">Poloha je povolena, ale souřadnice zatím nejsou dostupné. Zapněte polohu zařízení a zkuste to znovu.</string>
+  <string name="poloha_souradnice">Zeměpisná šířka: %1$.5f\nZeměpisná délka: %2$.5f</string>
+  <string name="poloha_obnovit">Obnovit polohu</string>
+  <string name="detail_souhrn">%1$s má právě %2$.1f °C</string>
+  <plurals name="pocet_zaznamu">
+    <item quantity="one">Moje města — %1$d záznam</item>
+    <item quantity="few">Moje města — %1$d záznamy</item>
+    <item quantity="many">Moje města — %1$d záznamu</item>
+    <item quantity="other">Moje města — %1$d záznamů</item>
+  </plurals>
 </resources>

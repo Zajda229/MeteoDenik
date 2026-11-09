@@ -100,7 +100,7 @@ fun DetailMestaObrazovka(mesto: String, teplota: Double) {
                 text = if (teplota.isNaN()) {
                     stringResource(R.string.teplota_neznama)
                 } else {
-                    stringResource(R.string.teplota_format, teplota)
+                    stringResource(R.string.detail_souhrn, mesto, teplota)
                 },
                 style = MaterialTheme.typography.titleLarge
             )
