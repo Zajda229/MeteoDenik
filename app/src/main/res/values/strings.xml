@@ -29,4 +29,23 @@
     <item quantity="many">Moje města — %1$d záznamu</item>
     <item quantity="other">Moje města — %1$d záznamů</item>
   </plurals>
+  <string name="mesta_titulek">Moje města</string>
+  <string name="mesto_nazev">Název města</string>
+  <string name="mesto_pridat">Přidat</string>
+  <string name="mesto_duplikat">Město už je v seznamu.</string>
+  <string name="mesto_smazat_popis">Smazat město %1$s</string>
+  <string name="mesto_smazat">Smazat</string>
+  <string name="mesta_prazdna">Zatím tu není žádné město. Přidejte první.</string>
+  <string name="vizitka_avatar_popis">Avatar: %1$s</string>
+  <string name="vizitka_email_popis">E-mail: %1$s</string>
+  <string name="vizitka_jmeno">Tomáš</string>
+  <string name="vizitka_obor">Informatika · 1. ročník</string>
+  <string name="vizitka_email">student@example.com</string>
+  <string name="debug_poznamka">Teplotu doplníme v lekci 11</string>
+  <plurals name="mesta_pocet">
+    <item quantity="one">%1$d město</item>
+    <item quantity="few">%1$d města</item>
+    <item quantity="many">%1$d města</item>
+    <item quantity="other">%1$d měst</item>
+  </plurals>
 </resources>
