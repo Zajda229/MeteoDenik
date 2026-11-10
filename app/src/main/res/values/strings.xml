@@ -49,4 +49,6 @@
     <item quantity="other">%1$d měst</item>
   </plurals>
 
+  <string name="zpet">Zpět</string>
+  <string name="mesto_neexistuje">Město neexistuje</string>
 </resources>
