@@ -1,68 +1,47 @@
 package cz.utb.meteodenik.ui
 
-import android.content.Intent
 import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import cz.utb.meteodenik.DetailMestaActivity
 import cz.utb.meteodenik.R
 import cz.utb.meteodenik.model.Mesto
 import cz.utb.meteodenik.model.UKAZKOVA_MESTA
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 
-private val MestaSaver = listSaver<List<Mesto>, Any>(
-    save = { mesta -> mesta.flatMap { listOf(it.id, it.nazev, it.teplota ?: Double.NaN) } },
-    restore = { data -> data.chunked(3).map {
-        Mesto(it[0] as Int, it[1] as String, (it[2] as Double).takeUnless { t -> t.isNaN() })
-    } }
-)
-
 @Composable
 fun SeznamMestObrazovka() = MestaObrazovka()
 
 @Composable
-fun MestaObrazovka(modifier: Modifier = Modifier) {
-    var mesta by rememberSaveable(stateSaver = MestaSaver) { mutableStateOf(UKAZKOVA_MESTA) }
+fun MestaObrazovka(
+    modifier: Modifier = Modifier,
+    viewModel: MestaViewModel = viewModel(),
+    onOtevritMesto: (Mesto) -> Unit = {}
+) {
+    val stav by viewModel.stav.collectAsStateWithLifecycle()
+    // Rozepsaný název je lokální stav vstupu bez obchodních pravidel, proto patří do rememberSaveable v UI.
     var novyNazev by rememberSaveable { mutableStateOf("") }
-    var jeDuplikat by rememberSaveable { mutableStateOf(false) }
-    var dalsiId by rememberSaveable { mutableStateOf(4) }
-    val context = LocalContext.current
     MestaObsah(
-        mesta = mesta,
+        mesta = stav.mesta,
         novyNazev = novyNazev,
-        onNovyNazevChange = { novyNazev = it; jeDuplikat = false },
-        onPridatMesto = {
-            val nazev = novyNazev.trim()
-            if (nazev.isNotEmpty()) {
-                jeDuplikat = mesta.any { it.nazev.equals(nazev, ignoreCase = true) }
-                if (!jeDuplikat) {
-                    mesta = mesta + Mesto(dalsiId++, nazev)
-                    novyNazev = ""
-                }
-            }
-        },
-        onSmazatMesto = { id -> mesta = mesta.filterNot { it.id == id } },
-        onOtevritMesto = { mesto ->
-            context.startActivity(Intent(context, DetailMestaActivity::class.java).apply {
-                putExtra(DetailMestaActivity.EXTRA_MESTO, mesto.nazev)
-                putExtra(DetailMestaActivity.EXTRA_TEPLOTA, mesto.teplota ?: Double.NaN)
-            })
-        },
-        jeChyba = jeDuplikat,
+        onNovyNazevChange = { novyNazev = it; viewModel.zrusitChybu() },
+        onPridatMesto = { if (viewModel.pridatMesto(novyNazev)) novyNazev = "" },
+        onSmazatMesto = viewModel::smazatMesto,
+        onOtevritMesto = onOtevritMesto,
+        jeChyba = stav.jeDuplikat,
         modifier = modifier,
         doplnek = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
