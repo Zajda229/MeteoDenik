@@ -46,4 +46,26 @@
   </plurals>
   <string name="zpet">Back</string>
   <string name="mesto_neexistuje">City does not exist</string>
+    <string name="pocasi_obnovit">Refresh weather</string>
+    <string name="pocasi_zkusit_znovu">Try again</string>
+    <string name="pocasi_vlhkost">Humidity: %1$d %%</string>
+    <string name="pocasi_vitr">Wind speed: %1$.1f km/h</string>
+    <string name="pocasi_cas">Observation time (local): %1$s</string>
+    <string name="pocasi_jasno">Clear</string>
+    <string name="pocasi_polojasno">Partly cloudy</string>
+    <string name="pocasi_zatazeno">Overcast</string>
+    <string name="pocasi_mlha">Fog</string>
+    <string name="pocasi_mrholeni">Drizzle</string>
+    <string name="pocasi_dest">Rain</string>
+    <string name="pocasi_snezeni">Snow</string>
+    <string name="pocasi_prehanky">Showers</string>
+    <string name="pocasi_bourka">Thunderstorm</string>
+    <string name="pocasi_nezname">Unknown weather conditions</string>
+    <string name="pocasi_chyba_pripojeni">No internet connection.</string>
+    <string name="pocasi_chyba_timeout">The server did not respond in time.</string>
+    <string name="pocasi_chyba_limit">Too many requests. Try again shortly.</string>
+    <string name="pocasi_chyba_pozadavek">The server rejected the weather request.</string>
+    <string name="pocasi_chyba_server">The server encountered an error.</string>
+    <string name="pocasi_chyba_odpoved">The server response could not be read.</string>
+    <string name="pocasi_chyba_jina">A network error prevented the weather from loading.</string>
 </resources>

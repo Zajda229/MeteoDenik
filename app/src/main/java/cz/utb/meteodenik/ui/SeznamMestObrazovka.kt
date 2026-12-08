@@ -18,6 +18,7 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import cz.utb.meteodenik.R
+import cz.utb.meteodenik.model.MeteoZaznam
 import cz.utb.meteodenik.model.Mesto
 import cz.utb.meteodenik.model.UKAZKOVA_MESTA
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
@@ -28,7 +29,7 @@ fun SeznamMestObrazovka() = MestaObrazovka()
 @Composable
 fun MestaObrazovka(
     modifier: Modifier = Modifier,
-    viewModel: MestaViewModel = viewModel(),
+    viewModel: MestaViewModel = viewModel(factory = MestaViewModel.Factory),
     onOtevritMesto: (Mesto) -> Unit = {}
 ) {
     val stav by viewModel.stav.collectAsStateWithLifecycle()
@@ -43,6 +44,17 @@ fun MestaObrazovka(
         onOtevritMesto = onOtevritMesto,
         jeChyba = stav.jeDuplikat,
         modifier = modifier,
+        pocasi = stav.pocasi,
+        stavPocasi = {
+            val chyba = stav.chyba
+            when {
+                stav.nacitaSe -> LinearProgressIndicator(Modifier.fillMaxWidth())
+                chyba != null -> PocasiChyba(chyba, onZkusitZnovu = { viewModel.obnov() })
+                else -> TextButton(onClick = { viewModel.obnov() }) {
+                    Text(stringResource(R.string.pocasi_obnovit))
+                }
+            }
+        },
         doplnek = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 VizitkaKarta(stringResource(R.string.vizitka_jmeno), stringResource(R.string.vizitka_obor),
@@ -62,7 +74,9 @@ fun MestaObsah(
     modifier: Modifier = Modifier,
     jeChyba: Boolean = false,
     onOtevritMesto: (Mesto) -> Unit = {},
-    doplnek: @Composable () -> Unit = {}
+    doplnek: @Composable () -> Unit = {},
+    pocasi: Map<Int, MeteoZaznam> = emptyMap(),
+    stavPocasi: @Composable () -> Unit = {}
 ) {
     Scaffold(modifier = modifier.fillMaxSize(), topBar = {
         TopAppBar(title = { Text(stringResource(R.string.mesta_titulek)) })
@@ -75,7 +89,8 @@ fun MestaObsah(
                     .background(MaterialTheme.colorScheme.secondaryContainer).padding(8.dp),
                 color = MaterialTheme.colorScheme.onSecondaryContainer
             )
-            MestaSeznam(mesta, onSmazatMesto, Modifier.weight(1f), onOtevritMesto, doplnek)
+            stavPocasi()
+            MestaSeznam(mesta, onSmazatMesto, Modifier.weight(1f), onOtevritMesto, doplnek, pocasi)
         }
     }
 }
@@ -101,27 +116,40 @@ fun PridatMestoRadek(
 fun MestaSeznam(
     mesta: List<Mesto>, onSmazatMesto: (Int) -> Unit,
     modifier: Modifier = Modifier, onOtevritMesto: (Mesto) -> Unit = {},
-    doplnek: @Composable () -> Unit = {}
+    doplnek: @Composable () -> Unit = {},
+    pocasi: Map<Int, MeteoZaznam> = emptyMap()
 ) {
     LazyColumn(modifier.fillMaxWidth(), contentPadding = PaddingValues(vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         item(key = "doplnek") { doplnek() }
         if (mesta.isEmpty()) item(key = "prazdny") { Text(stringResource(R.string.mesta_prazdna)) }
         items(mesta, key = { it.id }) { mesto ->
-            MestoKarta(mesto, onSmazat = { onSmazatMesto(mesto.id) }, onOtevrit = { onOtevritMesto(mesto) })
+            MestoKarta(
+                mesto,
+                onSmazat = { onSmazatMesto(mesto.id) },
+                onOtevrit = { onOtevritMesto(mesto) },
+                pocasi = pocasi[mesto.id]
+            )
         }
     }
 }
 
 @Composable
-fun MestoKarta(mesto: Mesto, onSmazat: () -> Unit, modifier: Modifier = Modifier, onOtevrit: () -> Unit = {}) {
+fun MestoKarta(
+    mesto: Mesto,
+    onSmazat: () -> Unit,
+    modifier: Modifier = Modifier,
+    onOtevrit: () -> Unit = {},
+    pocasi: MeteoZaznam? = null
+) {
     val popis = stringResource(R.string.mesto_smazat_popis, mesto.nazev)
     Card(onClick = onOtevrit, modifier = modifier.fillMaxWidth()) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(mesto.nazev, style = MaterialTheme.typography.titleLarge)
-                Text(mesto.teplota?.let { stringResource(R.string.teplota_format, it) }
+                Text((pocasi?.teplotaC ?: mesto.teplota)?.let { stringResource(R.string.teplota_format, it) }
                     ?: stringResource(R.string.teplota_neznama), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (pocasi != null) Text(pocasi.stav.textProUzivatele())
             }
             TextButton(onClick = onSmazat, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                 .semantics { contentDescription = popis }) { Text(stringResource(R.string.mesto_smazat)) }

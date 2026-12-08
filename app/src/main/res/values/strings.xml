@@ -51,4 +51,26 @@
 
   <string name="zpet">Zpět</string>
   <string name="mesto_neexistuje">Město neexistuje</string>
+    <string name="pocasi_obnovit">Obnovit počasí</string>
+    <string name="pocasi_zkusit_znovu">Zkusit znovu</string>
+    <string name="pocasi_vlhkost">Vlhkost: %1$d %%</string>
+    <string name="pocasi_vitr">Rychlost větru: %1$.1f km/h</string>
+    <string name="pocasi_cas">Čas měření (místní): %1$s</string>
+    <string name="pocasi_jasno">Jasno</string>
+    <string name="pocasi_polojasno">Polojasno</string>
+    <string name="pocasi_zatazeno">Zataženo</string>
+    <string name="pocasi_mlha">Mlha</string>
+    <string name="pocasi_mrholeni">Mrholení</string>
+    <string name="pocasi_dest">Déšť</string>
+    <string name="pocasi_snezeni">Sněžení</string>
+    <string name="pocasi_prehanky">Přeháňky</string>
+    <string name="pocasi_bourka">Bouřka</string>
+    <string name="pocasi_nezname">Neznámý stav počasí</string>
+    <string name="pocasi_chyba_pripojeni">Připojení k internetu není dostupné.</string>
+    <string name="pocasi_chyba_timeout">Server neodpověděl včas.</string>
+    <string name="pocasi_chyba_limit">Příliš mnoho dotazů. Zkuste to za chvíli.</string>
+    <string name="pocasi_chyba_pozadavek">Server odmítl požadavek na počasí.</string>
+    <string name="pocasi_chyba_server">Na serveru nastala chyba.</string>
+    <string name="pocasi_chyba_odpoved">Odpověď serveru se nepodařilo přečíst.</string>
+    <string name="pocasi_chyba_jina">Počasí se nepodařilo stáhnout kvůli chybě sítě.</string>
 </resources>

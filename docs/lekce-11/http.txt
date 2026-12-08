@@ -1,0 +1,9 @@
+První načtení. Po otevření detailu Zlína nepřibyl žádný požadavek.
+12-08 19:29:35.440  5522  5545 I MeteoHTTP: 200 176 ms 481 B https://api.open-meteo.com/v1/forecast?latitude=49.2265&longitude=17.6683&current=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cweather_code&timezone=auto
+12-08 19:29:35.726  5522  5545 I MeteoHTTP: 200 29 ms 481 B https://api.open-meteo.com/v1/forecast?latitude=49.1951&longitude=16.6068&current=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cweather_code&timezone=auto
+12-08 19:29:35.817  5522  5545 I MeteoHTTP: 200 39 ms 480 B https://api.open-meteo.com/v1/forecast?latitude=49.8209&longitude=18.2625&current=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cweather_code&timezone=auto
+
+Po vypnutí letadlového režimu a klepnutí na Try again.
+12-08 19:31:01.826  5522  7222 I MeteoHTTP: 200 558 ms 482 B https://api.open-meteo.com/v1/forecast?latitude=49.2265&longitude=17.6683&current=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cweather_code&timezone=auto
+12-08 19:31:01.851  5522  7222 I MeteoHTTP: 200 23 ms 482 B https://api.open-meteo.com/v1/forecast?latitude=49.1951&longitude=16.6068&current=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cweather_code&timezone=auto
+12-08 19:31:01.877  5522  7222 I MeteoHTTP: 200 25 ms 480 B https://api.open-meteo.com/v1/forecast?latitude=49.8209&longitude=18.2625&current=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cweather_code&timezone=auto
