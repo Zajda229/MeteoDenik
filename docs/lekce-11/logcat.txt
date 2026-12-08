@@ -1,0 +1,5 @@
+12-08 19:30:51.129  5522  5522 W MeteoSit: BEZ_PRIPOJENI
+12-08 19:31:11.197  7613  7613 W MeteoSit: CHYBA_POZADAVKU
+12-08 19:31:11.197  7613  7613 W MeteoSit: retrofit2.HttpException: HTTP 404 Not Found
+12-08 19:31:21.050  7817  7817 W MeteoSit: NEPLATNA_ODPOVED
+12-08 19:31:21.050  7817  7817 W MeteoSit: kotlinx.serialization.MissingFieldException: Field 'temp' is required for type with serial name 'cz.utb.meteodenik.data.remote.AktualneDto', but it was missing at path: $.current
