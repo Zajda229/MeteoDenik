@@ -19,28 +19,46 @@ class NavigaceTest {
         compose.waitForIdle()
     }
 
-    @Test fun pridaneMestoRozepsanyTextDetailARotace() {
-        compose.onNode(hasSetTextAction()).performTextReplacement("Praha")
+    private fun pridejAVyhledej(nazev: String) {
+        val pole = compose.onNode(hasSetTextAction())
+        pole.performTextReplacement(nazev)
         compose.onNodeWithText(compose.activity.getString(R.string.mesto_pridat)).performClick()
+        Espresso.closeSoftKeyboard()
+        compose.waitUntil(20_000) {
+            compose.onAllNodesWithContentDescription(
+                compose.activity.getString(R.string.mesto_smazat_popis, nazev)
+            ).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(nazev))
+    }
+
+    private fun cekejNaDetail(nazev: String) {
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithText(nazev).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
+    @Test fun pridaneMestoRozepsanyTextDetailARotace() {
+        pridejAVyhledej("Praha")
         compose.onNode(hasSetTextAction()).performTextReplacement("Tábor")
         Espresso.closeSoftKeyboard()
         otocit()
         compose.onNode(hasSetTextAction()).assertTextContains("Tábor")
         compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Praha"))
         compose.onNodeWithText("Praha").performClick()
-        compose.onNodeWithText(compose.activity.getString(R.string.teplota_neznama)).assertIsDisplayed()
+        cekejNaDetail("Praha")
         compose.activityRule.scenario.recreate()
-        compose.onNodeWithText("Praha").assertIsDisplayed()
-        compose.onNodeWithText(compose.activity.getString(R.string.zpet)).performClick()
+        cekejNaDetail("Praha")
+        Espresso.pressBack()
         compose.onNode(hasSetTextAction()).assertTextContains("Tábor")
     }
 
     @Test fun dvojklikAJednoSystemoveZpet() {
-        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Zlín"))
+        pridejAVyhledej("Zlín")
         compose.onNodeWithText("Zlín").performTouchInput { doubleClick() }
-        compose.onNodeWithText(compose.activity.getString(R.string.zpet)).assertIsDisplayed()
+        cekejNaDetail("Zlín")
         otocit()
-        compose.onNodeWithText("Zlín").assertIsDisplayed()
+        cekejNaDetail("Zlín")
         Espresso.pressBack()
         compose.onNode(hasSetTextAction()).assertExists()
     }

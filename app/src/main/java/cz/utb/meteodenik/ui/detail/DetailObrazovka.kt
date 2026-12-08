@@ -13,6 +13,7 @@ import cz.utb.meteodenik.R
 import cz.utb.meteodenik.model.Mesto
 import cz.utb.meteodenik.ui.SdiletTlacitko
 import cz.utb.meteodenik.ui.PocasiChyba
+import cz.utb.meteodenik.ui.formatTeploty
 import cz.utb.meteodenik.ui.textProUzivatele
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 
@@ -33,7 +34,7 @@ fun DetailObrazovka(
                 val teplota = pocasi?.teplotaC ?: mesto.teplota
                 if (stav.nacitaSe) LinearProgressIndicator(Modifier.fillMaxWidth())
                 stav.chyba?.let { PocasiChyba(it, onZkusitZnovu) }
-                Text(teplota?.let { stringResource(R.string.teplota_format, it) }
+                Text(teplota?.let { formatTeploty(it, stav.fahrenheit) }
                     ?: stringResource(R.string.teplota_neznama))
                 if (pocasi != null) {
                     Text(pocasi.stav.textProUzivatele())
@@ -42,6 +43,11 @@ fun DetailObrazovka(
                     Text(stringResource(R.string.pocasi_cas, pocasi.lokalniCas))
                 }
                 if (teplota != null) SdiletTlacitko(mesto.nazev, teplota)
+                if (stav.chyba == null && !stav.nacitaSe) {
+                    TextButton(onClick = onZkusitZnovu) {
+                        Text(stringResource(R.string.pocasi_obnovit))
+                    }
+                }
             }
             Button(onClick = onZpet) { Text(stringResource(R.string.zpet)) }
         }

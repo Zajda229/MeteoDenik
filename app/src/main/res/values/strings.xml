@@ -73,4 +73,8 @@
     <string name="pocasi_chyba_server">Na serveru nastala chyba.</string>
     <string name="pocasi_chyba_odpoved">Odpověď serveru se nepodařilo přečíst.</string>
     <string name="pocasi_chyba_jina">Počasí se nepodařilo stáhnout kvůli chybě sítě.</string>
+    <string name="mesto_nenalezeno">Město se nepodařilo najít.</string>
+    <string name="jednotka_c">Jednotka: °C</string>
+    <string name="jednotka_f">Jednotka: °F</string>
+    <string name="teplota_format_f">%1$.1f °F</string>
 </resources>

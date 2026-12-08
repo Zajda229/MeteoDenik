@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import cz.utb.meteodenik.navigace.MeteoDenikNavHost
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 
+@dagger.hilt.android.AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

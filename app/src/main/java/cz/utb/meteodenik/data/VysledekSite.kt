@@ -39,6 +39,8 @@ internal suspend fun <T> bezpecneVolani(blok: suspend () -> T): VysledekSite<T> 
     selhani(duvod, e)
 } catch (e: SerializationException) {
     selhani(DuvodSelhani.NEPLATNA_ODPOVED, e)
+} catch (e: java.time.format.DateTimeParseException) {
+    selhani(DuvodSelhani.NEPLATNA_ODPOVED, e)
 } catch (e: IOException) {
     selhani(DuvodSelhani.JINA_CHYBA_SITE, e)
 }

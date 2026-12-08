@@ -1,0 +1,18 @@
+package cz.utb.meteodenik.data.local
+
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.Index
+import androidx.room.PrimaryKey
+
+@Entity(
+    tableName = "mesta",
+    indices = [Index(value = ["klic_nazvu"], unique = true)]
+)
+data class MestoEntity(
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,
+    @ColumnInfo(name = "nazev") val nazev: String,
+    @ColumnInfo(name = "klic_nazvu") val klicNazvu: String,
+    @ColumnInfo(name = "zem_sirka") val sirka: Double,
+    @ColumnInfo(name = "zem_delka") val delka: Double
+)

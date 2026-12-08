@@ -1,93 +1,82 @@
 package cz.utb.meteodenik.ui
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import cz.utb.meteodenik.data.DuvodSelhani
 import cz.utb.meteodenik.data.MeteoRepository
-import cz.utb.meteodenik.data.Repozitare
-import cz.utb.meteodenik.data.VysledekSite
-import cz.utb.meteodenik.model.MeteoZaznam
-import kotlinx.coroutines.launch
-import cz.utb.meteodenik.model.Mesto
-import cz.utb.meteodenik.model.UKAZKOVA_MESTA
+import cz.utb.meteodenik.data.Nastaveni
+import cz.utb.meteodenik.data.VysledekPridani
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
-data class MestaUiState(
-    val mesta: List<Mesto> = UKAZKOVA_MESTA,
-    val jeDuplikat: Boolean = false,
-    val dalsiId: Int = 4,
-    val pocasi: Map<Int, MeteoZaznam> = emptyMap(),
-    val nacitaSe: Boolean = false,
-    val chyba: DuvodSelhani? = null
-)
+@HiltViewModel
+class MestaViewModel @Inject constructor(
+    private val repository: MeteoRepository,
+    private val nastaveni: Nastaveni
+) : ViewModel() {
+    private val akce = MutableStateFlow(MestaUiState())
 
-class MestaViewModel(private val repository: MeteoRepository = Repozitare.meteo) : ViewModel() {
-    private val _stav = MutableStateFlow(MestaUiState())
-    val stav: StateFlow<MestaUiState> = _stav.asStateFlow()
+    private var obnova: Job? = null
 
-    fun podleId(id: Int): Mesto? = stav.value.mesta.find { it.id == id }
+    val stav = combine(repository.sledujMesta(), nastaveni.fahrenheit, akce) { radky, fahrenheit, stav ->
+        stav.copy(
+            mesta = radky.map { it.mesto },
+            pocasi = radky.mapNotNull { radek -> radek.pocasi?.let { radek.mesto.id to it } }.toMap(),
+            fahrenheit = fahrenheit
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MestaUiState())
 
-    fun obnov(obnovit: Boolean = true) {
-        if (_stav.value.nacitaSe) return
-        _stav.update { it.copy(nacitaSe = true, chyba = null) }
-        val sledovanaMesta = _stav.value.mesta
-        viewModelScope.launch {
-            var prvniChyba: DuvodSelhani? = null
+    init {
+        obnov()
+    }
+
+    fun obnov() {
+        if (akce.value.nacitaSe) return
+        akce.update { it.copy(nacitaSe = true, chyba = null) }
+        obnova = viewModelScope.launch {
             try {
-                for (mesto in sledovanaMesta) {
-                    val souradnice = podleId(mesto.id)?.souradnice ?: continue
-                    when (val vysledek = repository.aktualniPocasi(souradnice, obnovit)) {
-                        is VysledekSite.Uspech -> _stav.update {
-                            if (it.mesta.any { aktualni -> aktualni.id == mesto.id }) {
-                                it.copy(pocasi = it.pocasi + (mesto.id to vysledek.data))
-                            } else it
-                        }
-                        is VysledekSite.Selhani -> {
-                            if (podleId(mesto.id) != null && prvniChyba == null) {
-                                prvniChyba = vysledek.duvod
-                            }
-                        }
-                    }
-                }
+                val chyba = repository.obnov()
+                akce.update { it.copy(chyba = chyba) }
             } finally {
-                _stav.update { it.copy(nacitaSe = false, chyba = prvniChyba) }
+                akce.update { it.copy(nacitaSe = false) }
             }
         }
     }
 
-    fun pridatMesto(vstup: String): Boolean {
+    fun pridatMesto(vstup: String) {
         val nazev = vstup.trim()
-        if (nazev.isEmpty()) return false
-        val stav = _stav.value
-        if (stav.mesta.any { it.nazev.equals(nazev, ignoreCase = true) }) {
-            _stav.update { it.copy(jeDuplikat = true) }
-            return false
+        if (nazev.isEmpty() || akce.value.pridavaSe) return
+        akce.update { it.copy(pridavaSe = true, vysledekPridani = null) }
+        viewModelScope.launch {
+            val vysledek = try {
+                val vysledek = repository.pridej(nazev)
+                akce.update { it.copy(vysledekPridani = vysledek) }
+                vysledek
+            } finally {
+                akce.update { it.copy(pridavaSe = false) }
+            }
+            if (vysledek == VysledekPridani.Pridano) {
+                obnova?.join()
+                obnov()
+            }
         }
-        _stav.update { it.copy(mesta = it.mesta + Mesto(it.dalsiId, nazev),
-            dalsiId = it.dalsiId + 1, jeDuplikat = false) }
-        return true
     }
 
     fun smazatMesto(id: Int) {
-        _stav.update { it.copy(mesta = it.mesta.filterNot { mesto -> mesto.id == id }, pocasi = it.pocasi - id) }
+        viewModelScope.launch { repository.smaz(id) }
     }
 
-    fun zrusitChybu() { _stav.update { it.copy(jeDuplikat = false) } }
-
-    companion object {
-        val Factory = viewModelFactory {
-            initializer { MestaViewModel().apply { obnov(obnovit = false) } }
-        }
+    fun zrusitChybu() {
+        akce.update { it.copy(vysledekPridani = null) }
     }
 
-    override fun onCleared() {
-        Log.d("Stav", "onCleared")
-        super.onCleared()
+    fun prepniJednotku() {
+        viewModelScope.launch { nastaveni.prepniJednotku() }
     }
 }

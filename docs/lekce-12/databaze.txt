@@ -1,0 +1,2 @@
+mesta (id, název, šířka, délka): [(1, 'Brno', 49.19522, 16.60796)]
+zaznamy (mesto_id, čas, teplota °C): [(1, '2026-12-08T20:15', 1.6)]

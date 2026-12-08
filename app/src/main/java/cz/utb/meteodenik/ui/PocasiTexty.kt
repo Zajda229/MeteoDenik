@@ -50,3 +50,8 @@ internal fun PocasiChyba(chyba: DuvodSelhani, onZkusitZnovu: () -> Unit) {
         }
     }
 }
+
+@Composable
+internal fun formatTeploty(celsius: Double, fahrenheit: Boolean): String =
+    if (fahrenheit) stringResource(R.string.teplota_format_f, celsius * 9 / 5 + 32)
+    else stringResource(R.string.teplota_format, celsius)

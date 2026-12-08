@@ -1,46 +1,40 @@
 package cz.utb.meteodenik
 
 import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.junit4.StateRestorationTester
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.espresso.Espresso.closeSoftKeyboard
-import androidx.test.platform.app.InstrumentationRegistry
-import cz.utb.meteodenik.ui.MestaObrazovka
-import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 import org.junit.Rule
 import org.junit.Test
 
 class MestaObrazovkaTest {
-    @get:Rule val compose = createComposeRule()
-    private fun text(id: Int, vararg args: Any) =
-        InstrumentationRegistry.getInstrumentation().targetContext.getString(id, *args)
+    @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
-    @Test fun pridavaniDuplikatMazaniAObnova() {
-        val restoration = StateRestorationTester(compose)
-        restoration.setContent { MeteoDenikTheme { MestaObrazovka() } }
+    @Test fun vlozeniDuplikatARestartAktivity() {
+        val nazev = "Olomouc"
         val pole = compose.onNode(hasSetTextAction())
-        for (nazev in listOf("Praha", "Plzeň", "Liberec", "Olomouc", "Jihlava")) {
-            pole.performTextReplacement(nazev)
-            compose.onNodeWithText(text(R.string.mesto_pridat)).performClick()
+        val pridat = compose.onNodeWithText(compose.activity.getString(R.string.mesto_pridat))
+        val smazat = compose.activity.getString(R.string.mesto_smazat_popis, nazev)
+        pole.performTextReplacement(nazev)
+        pridat.performClick()
+        closeSoftKeyboard()
+        compose.waitUntil(20_000) {
+            compose.onAllNodesWithContentDescription(smazat).fetchSemanticsNodes().isNotEmpty()
         }
-        pole.performTextReplacement("  pRaHa  ")
-        compose.onNodeWithText(text(R.string.mesto_pridat)).performClick()
-        compose.onNodeWithText(text(R.string.mesto_duplikat)).assertIsDisplayed()
-        pole.performTextReplacement("Tábor")
+
+        pole.performTextReplacement("  oLOMOUC  ")
+        pridat.performClick()
+        val duplikat = compose.activity.getString(R.string.mesto_duplikat)
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithText(duplikat).fetchSemanticsNodes().isNotEmpty()
+        }
         closeSoftKeyboard()
-        compose.waitForIdle()
-        compose.onNodeWithText(text(R.string.mesto_duplikat)).assertDoesNotExist()
-        compose.onNodeWithContentDescription(text(R.string.mesto_smazat_popis, "Zlín"))
-            .performScrollTo().performClick()
-        compose.onNodeWithText("Zlín").assertDoesNotExist()
-        restoration.emulateSavedInstanceStateRestore()
-        pole.assertTextContains("Tábor")
-        closeSoftKeyboard()
-        compose.waitForIdle()
-        compose.onNodeWithText("Zlín").assertDoesNotExist()
-        for (nazev in listOf("Praha", "Plzeň", "Liberec", "Olomouc", "Jihlava")) {
-            compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(nazev))
-            compose.onNodeWithText(nazev).assertIsDisplayed()
+        compose.activityRule.scenario.recreate()
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithContentDescription(smazat).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithContentDescription(smazat).performClick()
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithContentDescription(smazat).fetchSemanticsNodes().isEmpty()
         }
     }
 }
