@@ -41,7 +41,9 @@ class MestaViewModel @Inject constructor(
         akce.update { it.copy(nacitaSe = true, chyba = null) }
         obnova = viewModelScope.launch {
             try {
+                if (android.os.Build.VERSION.SDK_INT > 0) android.util.Log.d("Vlakna", "Před obnovou: ${Thread.currentThread().name}")
                 val chyba = repository.obnov()
+                if (android.os.Build.VERSION.SDK_INT > 0) android.util.Log.d("Vlakna", "Po obnově: ${Thread.currentThread().name}")
                 akce.update { it.copy(chyba = chyba) }
             } finally {
                 akce.update { it.copy(nacitaSe = false) }

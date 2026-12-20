@@ -17,10 +17,13 @@ fun MeteoDenikNavHost() {
     val navController = rememberNavController()
     NavHost(navController = navController, startDestination = Seznam) {
         composable<Seznam> {
-            MestaObrazovka(onOtevritMesto = { mesto ->
+            MestaObrazovka(hledat = { navController.navigate(Hledani) },
+                ladit = { navController.navigate(Rozbite) }, onOtevritMesto = { mesto ->
                 navController.navigate(Detail(mesto.id)) { launchSingleTop = true }
             })
         }
+        composable<Hledani> { cz.utb.meteodenik.ui.hledani.HledaniObrazovka({ navController.popBackStack() }) }
+        composable<Rozbite> { cz.utb.meteodenik.rozbite.RozbitaObrazovka() }
         composable<Detail> {
             val detailViewModel: DetailViewModel = hiltViewModel()
             val stav by detailViewModel.stav.collectAsStateWithLifecycle()

@@ -50,6 +50,10 @@ room { schemaDirectory("$projectDir/schemas") }
 ksp { arg("room.generateKotlin", "true") }
 
 dependencies {
+    implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.androidx.hilt.work)
+    ksp(libs.androidx.hilt.compiler)
+    androidTestImplementation(libs.androidx.work.testing)
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
     implementation(libs.androidx.room.runtime)
     ksp(libs.androidx.room.compiler)

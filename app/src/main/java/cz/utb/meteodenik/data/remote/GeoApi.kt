@@ -17,4 +17,4 @@ internal interface GeoApi {
 internal data class GeoOdpovedDto(val results: List<GeoMestoDto> = emptyList())
 
 @Serializable
-internal data class GeoMestoDto(val latitude: Double, val longitude: Double)
+internal data class GeoMestoDto(val latitude: Double, val longitude: Double, val name: String, val country: String? = null)

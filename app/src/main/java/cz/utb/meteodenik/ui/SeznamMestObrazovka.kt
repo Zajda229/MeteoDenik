@@ -30,6 +30,7 @@ fun SeznamMestObrazovka() = MestaObrazovka()
 fun MestaObrazovka(
     modifier: Modifier = Modifier,
     viewModel: MestaViewModel = hiltViewModel(),
+    hledat: () -> Unit = {}, ladit: () -> Unit = {},
     onOtevritMesto: (Mesto) -> Unit = {}
 ) {
     val stav by viewModel.stav.collectAsStateWithLifecycle()
@@ -75,6 +76,11 @@ fun MestaObrazovka(
         },
         doplnek = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                cz.utb.meteodenik.ui.mesta.HistorieSekce()
+                Row {
+                    TextButton(onClick = hledat) { Text("Hledat města") }
+                    if (cz.utb.meteodenik.BuildConfig.DEBUG) TextButton(onClick = ladit) { Text("Cvičení 9.6") }
+                }
                 VizitkaKarta(stringResource(R.string.vizitka_jmeno), stringResource(R.string.vizitka_obor),
                     stringResource(R.string.vizitka_email))
                 PolohaKarta(onPolohaPovolena = {})

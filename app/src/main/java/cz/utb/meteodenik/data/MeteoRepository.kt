@@ -27,7 +27,10 @@ sealed interface VysledekPridani {
     data class Chyba(val duvod: DuvodSelhani) : VysledekPridani
 }
 
+data class NalezeneMesto(val nazev: String, val zeme: String?, val sirka: Double, val delka: Double)
+
 interface MeteoRepository {
+    suspend fun hledej(nazev: String): VysledekSite<List<NalezeneMesto>>
     fun sledujMesta(): Flow<List<MestoSPocasim>>
     suspend fun obnov(mestoId: Int? = null): DuvodSelhani?
     suspend fun pridej(nazev: String): VysledekPridani
@@ -40,6 +43,10 @@ internal class MeteoRepositoryImpl @Inject constructor(
     private val geo: GeoApi
 ) : MeteoRepository {
     private val obnova = Mutex()
+
+    override suspend fun hledej(nazev: String) = bezpecneVolani {
+        geo.hledej(nazev, pocet = 8).results.map { NalezeneMesto(it.name, it.country, it.latitude, it.longitude) }
+    }
 
     override fun sledujMesta(): Flow<List<MestoSPocasim>> = dao.sledujMestaSMerenimi().map { radky ->
         radky.map { (mesto, mereni) ->
@@ -58,6 +65,7 @@ internal class MeteoRepositoryImpl @Inject constructor(
     }
 
     override suspend fun obnov(mestoId: Int?): DuvodSelhani? = obnova.withLock {
+        android.util.Log.d("Vlakna", "Repository: ${Thread.currentThread().name}")
         var prvniChyba: DuvodSelhani? = null
         for (mesto in dao.nactiMesta().filter { mestoId == null || it.id == mestoId }) {
             val vysledek = bezpecneVolani {

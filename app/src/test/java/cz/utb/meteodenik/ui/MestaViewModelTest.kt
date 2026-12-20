@@ -59,6 +59,7 @@ class MestaViewModelTest {
     }
 
     private class FakeRepository(private val mesta: MutableStateFlow<List<MestoSPocasim>>) : MeteoRepository {
+        override suspend fun hledej(nazev: String) = error("Neočekávané hledání")
         override fun sledujMesta() = mesta
         override suspend fun obnov(mestoId: Int?) = DuvodSelhani.BEZ_PRIPOJENI
         override suspend fun pridej(nazev: String): VysledekPridani {

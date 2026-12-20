@@ -7,3 +7,6 @@ data object Seznam
 
 @Serializable
 data class Detail(val mestoId: Int)
+
+@Serializable data object Hledani
+@Serializable data object Rozbite
